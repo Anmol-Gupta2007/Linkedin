@@ -1,1 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anmol Gupta | Portfolio</title>
+  <style>
+    :root {
+      --bg: #050816;
+      --panel: #0b1220;
+      --card: rgba(15, 23, 42, 0.92);
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --accent: #3aaef5;
+      --border: rgba(255, 255, 255, 0.1);
+    }
 
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #020617 0%, var(--bg) 100%);
+      color: var(--text);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1200px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(2, 6, 23, 0.95);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: white;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #4fb3ff;
+      font-size: 1.05rem;
+    }
+
+    .nav-links a:hover {
+      color: white;
+    }
+
+    .hero {
+      padding: 34px 0 60px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 0.8fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .left-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .headline-box,
+    .about-box,
+    .profile-card {
+      background: white;
+      color: #111827;
+      border: 1px solid #d1d5db;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.28);
+    }
+
+    .headline-box {
+      min-height: 250px;
+      padding: 22px 18px;
+    }
+
+    .headline-label {
+      font-size: 1.5rem;
+      margin-bottom: 18px;
+      font-weight: 500;
+      color: #333;
+    }
+
+    .headline-input {
+      width: 100%;
+      min-height: 165px;
+      border: 2px solid #6b7280;
+      padding: 18px 16px;
+      font-size: 1.65rem;
+      line-height: 1.7;
+      resize: vertical;
+      color: #444;
+      background: white;
+      outline: none;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .about-box {
+      padding: 14px 16px 22px;
+    }
+
+    .about-title {
+      font-size: 1.9rem;
+      margin-bottom: 20px;
+      color: #111827;
+      font-weight: 700;
+    }
+
+    .about-text {
+      font-size: 1.05rem;
+      line-height: 1.45;
+      color: #374151;
+      margin-bottom: 20px;
+    }
+
+    .right-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .photo-card {
+      background: transparent;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .photo-card img {
+      width: 100%;
+      max-width: 260px;
+      height: auto;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+      background: white;
+    }
+
+    .profile-card {
+      border-radius: 18px;
+      padding: 22px;
+      background: rgba(10, 15, 30, 0.96);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      min-height: 220px;
+    }
+
+    .profile-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+
+    .profile-card p {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 1rem;
+    }
+
+    .actions {
+      display: flex;
+      gap: 16px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 16px 26px;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      transition: 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn.primary {
+      background: #43b7f6;
+      color: #06111d;
+    }
+
+    .btn.secondary {
+      background: transparent;
+      color: white;
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    section {
+      padding: 24px 0;
+    }
+
+    .section-card {
+      background: rgba(10, 15, 30, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 22px;
+      color: var(--text);
+    }
+
+    .section-card h2 {
+      font-size: 1.8rem;
+      margin-bottom: 14px;
+    }
+
+    .section-card p {
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .photo-card {
+        justify-content: flex-start;
+      }
+
+      .photo-card img {
+        max-width: 220px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links {
+        gap: 14px;
+      }
+
+      .headline-input {
+        font-size: 1.2rem;
+      }
+
+      .btn {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container navbar">
+      <div class="logo">Anmol Gupta</div>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="left-panel">
+          <div class="headline-box">
+            <div class="headline-label">Headline*</div>
+            <textarea class="headline-input" readonly>Google Student Ambassador 26 | AI Enthusiast | GEU B.Tech CSE'29 | Java | Python | SQL | C | DSA | Tech Learner - Learning, Building, Evolving | Aspiring Web Developer | Problem Solver & Innovator | NSS Crew Member.</textarea>
+          </div>
+
+          <div class="about-box" id="about">
+            <div class="about-title">About</div>
+            <p class="about-text">
+              Ambitious Computer Science Engineering undergraduate at Graphic Era Deemed University, Dehradun, currently pursuing a B.Tech in CSE. Passionate about technology and innovation, with a strong foundation in programming, algorithms, and software development. Served as an NSS member, contributing to community initiatives while developing leadership and teamwork skills.
+            </p>
+            <p class="about-text">
+              Eager to apply academic knowledge to real-world problems, especially in areas like AI, web development, and data structures. Committed to continuous learning and professional growth, and seeking opportunities to contribute to impactful software development and IT projects.
+            </p>
+          </div>
+        </div>
+
+        <div class="right-panel">
+          <div class="photo-card">
+            <img src="image.jpg" alt="Anmol Gupta photo" />
+          </div>
+
+          <div class="profile-card">
+            <h3>Profile</h3>
+            <p>
+              Anmol Gupta<br />
+              Dehradun, Uttarakhand, India<br />
+              Embedded systems and web basics<br />
+              GitHub, coding, project building
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a href="#projects" class="btn primary">View Projects</a>
+        <a href="#contact" class="btn secondary">Contact Me</a>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-card">
+        <h2>Skills</h2>
+        <p>
+          C, DSA, Java, Python, SQL, HTML, CSS, JavaScript, GitHub, problem solving, embedded project concepts, and responsive web design.
+        </p>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-card">
+        <h2>Projects</h2>
+        <p>
+          Add your project details here, such as sensor-based automation systems, cafeteria management systems, and coding practice projects.
+        </p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-card">
+        <h2>Contact</h2>
+        <p>
+          Email: your.email@example.com<br />
+          GitHub: your-github-link<br />
+          LinkedIn: your-linkedin-link
+        </p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
